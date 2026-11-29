@@ -36,6 +36,10 @@ For an actual SDK component comparison, see the optional
 [Agents SDK regression example](examples/agents-sdk-regression/). It compares
 historical and fixed releases without a model or Runner; the core has no new dependencies.
 
+For checks that exercise the SDK's streaming Runner, see the
+[offline streaming example](examples/agents-sdk-streaming/README.md). It checks
+stream events, tool outputs, and overlap without a live provider.
+
 Run a deterministic fixture:
 
 ```sh
