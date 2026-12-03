@@ -37,7 +37,9 @@ For an actual SDK component comparison, see the optional
 historical and fixed releases without a model or Runner. The optional
 [PydanticAI example](examples/pydantic-ai-fanout/) uses a local model to check
 that pagination finishes before three calls overlap in the same SDK step.
-Neither example adds core dependencies.
+The optional [Mastra example](examples/mastra-tool-concurrency/) checks real
+tool-body overlap in application CI with a stub model and no telemetry.
+These examples do not add core dependencies.
 
 Run a deterministic fixture:
 

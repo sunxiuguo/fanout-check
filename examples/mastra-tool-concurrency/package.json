@@ -1,0 +1,9 @@
+{
+  "name": "fanout-check-mastra-example",
+  "private": true,
+  "engines": { "node": ">=22.13.0" },
+  "dependencies": {
+    "@mastra/core": "1.58.0",
+    "zod": "4.4.3"
+  }
+}
