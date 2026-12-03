@@ -34,7 +34,10 @@ The demo actually runs three blocking tasks and three cooperative tasks, records
 
 For an actual SDK component comparison, see the optional
 [Agents SDK regression example](examples/agents-sdk-regression/). It compares
-historical and fixed releases without a model or Runner; the core has no new dependencies.
+historical and fixed releases without a model or Runner. The optional
+[PydanticAI example](examples/pydantic-ai-fanout/) uses a local model to check
+that pagination finishes before three calls overlap in the same SDK step.
+Neither example adds core dependencies.
 
 Run a deterministic fixture:
 
