@@ -41,6 +41,10 @@ The optional [Mastra example](examples/mastra-tool-concurrency/) checks real
 tool-body overlap in application CI with a stub model and no telemetry.
 These examples do not add core dependencies.
 
+For checks that exercise the SDK's streaming Runner, see the
+[offline streaming example](examples/agents-sdk-streaming/README.md). It checks
+stream events, tool outputs, and overlap without a live provider.
+
 Run a deterministic fixture:
 
 ```sh
