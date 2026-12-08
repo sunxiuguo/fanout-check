@@ -13,3 +13,5 @@ sh verify.sh
 Dependency installation needs the npm registry. The example uses a local model stub, needs no credentials, and disables Mastra telemetry in the test process. Its fetch guard rejects unexpected fetch calls; it is not a network sandbox. It does not test a requested approval. Both synthetic tool bodies finish; the serial control fails a contract requiring peak concurrency 2, and the parallel control passes it. Exact names and completed call count are checked in each run.
 
 Use a single clock origin per invocation and an explicit contract for calls that should overlap. The fixture captures the timings inside the two tool bodies with Node's monotonic clock, not from the model chunks, logs, wall-clock times, or remote traces. It collects no tool payloads in the output. The little shell driver is suitable as a CI step; adapt the contract to your own explicitly grouped tools rather than turning on parallel scheduling globally.
+
+For tools that depend on a producer, see the [staged reads example](../mastra-staged-reads/). It shows why overlap alone can pass even when every dependent read observes stale state.

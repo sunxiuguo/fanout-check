@@ -1,0 +1,9 @@
+{
+  "name": "fanout-check-mastra-staged-reads",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@mastra/core": "1.87.0",
+    "zod": "4.4.3"
+  }
+}
