@@ -41,6 +41,8 @@ The optional [Mastra example](examples/mastra-tool-concurrency/) checks real
 tool-body overlap in application CI with a stub model and no telemetry.
 The [Mastra staged reads example](examples/mastra-staged-reads/) shows why
 a passing overlap check still needs an independent readiness assertion.
+The [smolagents mixed-batch example](examples/smolagents-mixed-batch/) checks
+overlap for independent lookups and verifies stateful tool order separately.
 These examples do not add core dependencies.
 
 Run a deterministic fixture:
