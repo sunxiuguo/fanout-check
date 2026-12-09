@@ -31,3 +31,36 @@ own unique IDs and explicit retry handling. This does not test provider
 performance, retries, deferred/durable calls, Promptfoo, or OpenTelemetry.
 See [PydanticAI #5687](https://github.com/pydantic/pydantic-ai/issues/5687)
 for the separate request for exported turn metadata.
+
+## Optional: distinguish an HTTP retry from a tool correction
+
+The example above does not exercise retries. This separate probe runs a real
+PydanticAI 2.80.0 agent and OpenAI Python SDK with a local scripted HTTP
+transport. One synthetic 503 causes two attempts for the same HTTP request;
+a tool correction is sent in a **new** logical model step. The three later
+lookups share one explicit tool step. This requires no API key or provider
+account; installation downloads the pinned wheels.
+
+From the repository root on Linux x86-64 with CPython 3.12:
+
+```sh
+venv_dir=$(mktemp -d)
+python3.12 -m venv "$venv_dir"
+"$venv_dir/bin/python" -m pip install --index-url https://pypi.org/simple \
+  --only-binary :all: -r examples/pydantic-ai-fanout/requirements-retry-linux-py312.txt
+PYDANTIC_AI_NO_BANNER=1 PYTHONPATH="$PWD" "$venv_dir/bin/python" -B \
+  examples/pydantic-ai-fanout/run-retry-controls.py
+```
+
+| Control | Expected |
+| --- | --- |
+| Scripted 503 followed by success | 6 HTTP attempts in 5 outer requests; retried body unchanged |
+| Tool correction | Correction appears only on the next logical request |
+| Same-step parallel reads | Pass; peak 3 |
+| Non-yielding reads in the same step | Fail timing; peak 1 |
+| Move a captured read to an incorrect step | Fail membership even when original timing passes |
+
+This is a local regression fixture, not a production retry policy, a benchmark,
+or proof of automatic step attribution in exported traces. The serial control
+uses deliberately non-yielding tool bodies; it is not an SDK setting. The
+diagnostic network guard is not a general sandbox.
