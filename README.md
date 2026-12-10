@@ -45,6 +45,10 @@ The [smolagents mixed-batch example](examples/smolagents-mixed-batch/) checks
 overlap for independent lookups and verifies stateful tool order separately.
 These examples do not add core dependencies.
 
+For checks that exercise the SDK's streaming Runner, see the
+[offline streaming example](examples/agents-sdk-streaming/README.md). It checks
+stream events, tool outputs, and overlap without a live provider.
+
 Run a deterministic fixture:
 
 ```sh
